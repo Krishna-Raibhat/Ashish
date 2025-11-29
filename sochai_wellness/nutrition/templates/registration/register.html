@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block title %}Register — Sochai Wellness{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-center min-vh-100 bg-light">
+  <div class="card shadow-sm" style="width: 100%; max-width: 450px;">
+    <div class="card-header text-center bg-success text-white py-3">
+      <h5 class="mb-0">Create Your Account</h5>
+    </div>
+    <div class="card-body p-4">
+      <form method="post">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label for="id_username" class="form-label">Username</label>
+          <input
+            type="text"
+            name="username"
+            class="form-control"
+            id="id_username"
+            placeholder="Choose a username"
+            value="{{ form.username.value|default:'' }}"
+            required
+          >
+          {% if form.username.errors %}
+            <div class="text-danger small mt-1">{{ form.username.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_full_name" class="form-label">Full Name</label>
+          <input
+            type="text"
+            name="full_name"
+            class="form-control"
+            id="id_full_name"
+            placeholder="Enter your full name"
+            value="{{ form.full_name.value|default:'' }}"
+            required
+          >
+          {% if form.full_name.errors %}
+            <div class="text-danger small mt-1">{{ form.full_name.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_email" class="form-label">Email Address</label>
+          <input
+            type="email"
+            name="email"
+            class="form-control"
+            id="id_email"
+            placeholder="your@email.com"
+            value="{{ form.email.value|default:'' }}"
+          >
+          {% if form.email.errors %}
+            <div class="text-danger small mt-1">{{ form.email.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_phone_number" class="form-label">Phone Number</label>
+          <input
+            type="text"
+            name="phone_number"
+            class="form-control"
+            id="id_phone_number"
+            placeholder="+977 98XXXXXXXX"
+            value="{{ form.phone_number.value|default:'' }}"
+          >
+          {% if form.phone_number.errors %}
+            <div class="text-danger small mt-1">{{ form.phone_number.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_address" class="form-label">Address</label>
+          <textarea
+            name="address"
+            class="form-control"
+            id="id_address"
+            rows="2"
+            placeholder="Your home or school address"
+          >{{ form.address.value|default:'' }}</textarea>
+          {% if form.address.errors %}
+            <div class="text-danger small mt-1">{{ form.address.errors }}</div>
+          {% endif %}
+        </div>
+
+        <!-- Password 1 -->
+        <div class="mb-3">
+          <label for="id_password1" class="form-label">Password</label>
+          <div class="input-group">
+            <input
+              type="password"
+              name="password1"
+              class="form-control"
+              id="id_password1"
+              placeholder="••••••••"
+              required
+            >
+            <button class="btn btn-outline-secondary" type="button" id="togglePassword1">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+          {% if form.password1.errors %}
+            <div class="text-danger small mt-1">{{ form.password1.errors }}</div>
+          {% endif %}
+        </div>
+
+        <!-- Password 2 -->
+        <div class="mb-3">
+          <label for="id_password2" class="form-label">Confirm Password</label>
+          <div class="input-group">
+            <input
+              type="password"
+              name="password2"
+              class="form-control"
+              id="id_password2"
+              placeholder="••••••••"
+              required
+            >
+            <button class="btn btn-outline-secondary" type="button" id="togglePassword2">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+          {% if form.password2.errors %}
+            <div class="text-danger small mt-1">{{ form.password2.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-success">Register</button>
+        </div>
+      </form>
+
+      <div class="text-center mt-3">
+        <small class="text-muted">
+          Already have an account? 
+          <a href="{% url 'login' %}" class="text-success text-decoration-none">Login here</a>
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Password Toggle JS -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  function togglePassword(inputId, buttonId) {
+    const input = document.getElementById(inputId);
+    const button = document.getElementById(buttonId);
+    button.addEventListener('click', function () {
+      if (input.type === 'password') {
+        input.type = 'text';
+        button.innerHTML = '<i class="bi bi-eye-slash"></i>';
+      } else {
+        input.type = 'password';
+        button.innerHTML = '<i class="bi bi-eye"></i>';
+      }
+    });
+  }
+
+  togglePassword('id_password1', 'togglePassword1');
+  togglePassword('id_password2', 'togglePassword2');
+});
+</script>
+{% endblock %}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Sochai Wellness{% endblock %}</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <!-- Main Top Navbar (Auth) -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-success">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}" style="font-family: 'Segoe UI', system-ui, sans-serif;">
+      <div class="me-2 rounded-circle bg-success d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <i class="bi bi-leaf text-white" style="font-size: 1.1rem;"></i>
+      </div>
+      <span class="fw-bold" style="font-size: 1.35rem; letter-spacing: -0.5px; color: #1b5e20;">
+        Sochai<span class="text-success">Wellness</span>
+      </span>
+    </a>
+    <div class="navbar-nav ms-auto">
+      {% if user.is_authenticated %}
+        <span class="navbar-text me-3">Hello, {{ user.full_name|default:user.username }}!</span>
+        <form method="post" action="{% url 'logout' %}" class="d-inline">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-link nav-link text-white p-0" style="text-decoration: none;">Logout</button>
+        </form>
+      {% else %}
+        <a class="nav-link" href="{% url 'login' %}">Login</a>
+        <a class="nav-link" href="{% url 'register' %}">Register</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<!-- Secondary Wellness Navbar (ONLY for logged-in users) -->
+{% if user.is_authenticated %}
+<nav class="navbar navbar-expand-lg navbar-light py-2 shadow-sm" style="background-color: rgba(46, 125, 50, 0.08);">
+  <div class="container">
+    <div class="navbar-nav nav-justified w-100">
+      <a class="nav-link text-success fw-medium" href="{% url 'home' %}" style="opacity: 0.8;">Home</a>
+      <a class="nav-link text-success fw-medium" href="{% url 'recommend_meals' %}" style="opacity: 0.8;">Recommendation</a>
+      <a class="nav-link text-success fw-medium" href="#" style="opacity: 0.8;">Calories</a>
+      <a class="nav-link text-success fw-medium" href="{% url 'bmi_calculator' %}">Calculate My BMI</a>
+      <a class="nav-link text-success fw-medium" href="#" style="opacity: 0.8;">Meal Plan</a>
+    </div>
+  </div>
+</nav>
+{% endif %}
+    <div class="container mt-4">
+        {% block content %}{% endblock %}
+    </div>
+
+
+    <!-- Footer -->
+<footer class="bg-success text-white py-4 mt-5">
+  <div class="container">
+    <div class="row">
+      <!-- Brand & Mission -->
+      <div class="col-md-6 mb-3 mb-md-0">
+        <h5 class="d-flex align-items-center">
+          <i class="bi bi-leaf me-2"></i> Sochai Wellness
+        </h5>
+        <p class="small mt-2 mb-0 opacity-90">
+          Empowering Nepali adolescents with healthy, affordable, and culturally rooted eating habits.
+        </p>
+        <p class="small mt-1 mb-0 opacity-75">
+          स्वस्थ खाना, सशक्त युवा — हाम्रो संस्कृति, हाम्रो शक्ति
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-3 mb-3 mb-md-0">
+        <h6 class="text-uppercase fw-bold small mb-3">Quick Links</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-1"><a href="{% url 'home' %}" class="text-white text-decoration-none opacity-90 hover-underline">Home</a></li>
+          {% if not user.is_authenticated %}
+            <li class="mb-1"><a href="{% url 'register' %}" class="text-white text-decoration-none opacity-90">Register</a></li>
+            <li class="mb-1"><a href="{% url 'login' %}" class="text-white text-decoration-none opacity-90">Login</a></li>
+          {% endif %}
+          <!-- Add more links later (e.g., About, Contact) -->
+        </ul>
+      </div>
+
+      <!-- Contact / Info -->
+      <div class="col-md-3">
+        <h6 class="text-uppercase fw-bold small mb-3">Contact</h6>
+        <ul class="list-unstyled small opacity-90">
+          <li class="mb-1">Kathmandu, Nepal</li>
+          <li class="mb-1">info@sochaiwellness.org</li>
+          <!-- Add social icons later if needed -->
+        </ul>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="text-center mt-4 pt-3 border-top border-success-subtle">
+      <p class="small mb-0 opacity-75">
+        &copy; {% now "Y" %} Sochai Wellness. सर्वाधिकार सुरक्षित | All Rights Reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .hover-underline:hover {
+    text-decoration: underline !important;
+  }
+  .border-success-subtle {
+    border-color: rgba(255, 255, 255, 0.15) !important;
+  }
+</style>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

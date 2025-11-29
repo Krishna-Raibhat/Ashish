@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Meal Recommendation{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-3">Meal Recommendations</h2>
+
+    <form method="post" class="mb-4">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-3">
+                <input type="number" name="age" class="form-control" placeholder="Age" required value="{{ user_age }}">
+            </div>
+            <div class="col-md-3">
+                <input type="number" name="height_cm" class="form-control" placeholder="Height (cm)" required value="{{ user_height }}">
+            </div>
+            <div class="col-md-3">
+                <input type="number" name="weight_kg" class="form-control" placeholder="Weight (kg)" required value="{{ user_weight }}">
+            </div>
+            <div class="col-md-3">
+                <select name="health_goal" class="form-select" required>
+                    <option value="" disabled>Select Health Goal</option>
+                    <option value="weight_loss" {% if user_goal == 'weight_loss' %}selected{% endif %}>Weight Loss</option>
+                    <option value="muscle_gain" {% if user_goal == 'muscle_gain' %}selected{% endif %}>Muscle Gain</option>
+                    <option value="maintain_weight" {% if user_goal == 'maintain_weight' %}selected{% endif %}>Maintain Weight</option>
+                    <option value="iron_deficiency" {% if user_goal == 'iron_deficiency' %}selected{% endif %}>Iron Deficiency</option>
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-success mt-3">Get Recommendations</button>
+    </form>
+
+    {% if recommendations %}
+        <h4>Top 10 Recommended Foods:</h4>
+        <ul class="list-group">
+            {% for food in recommendations %}
+                <li class="list-group-item">
+                    <strong>{{ food.food_name }}</strong> —
+                    Calories: {{ food.calories }},
+                    Protein: {{ food.protein }}g,
+                    Iron: {{ food.iron }}mg
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-muted">No foods match your criteria.</p>
+    {% endif %}
+</div>
+{% endblock %}

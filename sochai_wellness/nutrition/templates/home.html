@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block title %}Sochai Wellness — स्वस्थ खाना, सशक्त युवा{% endblock %}
+
+{% block content %}
+<style>
+  .hero-gradient {
+    background: linear-gradient(120deg, #f8fdf8 0%, #eaf8e9 100%);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 6px 20px rgba(0, 100, 0, 0.08);
+    border: 1px solid #d4edda;
+  }
+  .feature-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #e0f0e3;
+    border-radius: 16px;
+    padding: 1.5rem;
+    height: 100%;
+  }
+  .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(46, 125, 50, 0.15);
+  }
+  .feature-icon {
+    width: 64px;
+    height: 64px;
+    background: #e8f5e9;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+  .feature-icon i {
+    font-size: 2rem;
+    color: #2e7d32;
+  }
+  .nepali-quote {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #1b5e20;
+    line-height: 1.5;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+  }
+  .english-translation {
+    font-size: 1rem;
+    color: #555;
+    margin-top: 0.5rem;
+  }
+  .mission-highlight {
+    background-color: #f1f8e9;
+    border-left: 4px solid #4caf50;
+    padding: 1.25rem;
+    border-radius: 0 8px 8px 0;
+  }
+</style>
+
+<!-- Hero Section -->
+<div class="hero-gradient">
+  <div class="row align-items-center">
+    <div class="col-lg-7 mb-4 mb-lg-0">
+      <h1 class="display-5 fw-bold text-success">Sochai Wellness</h1>
+      <p class="lead text-muted mt-2">
+        <strong>स्वस्थ खाना, सशक्त युवा — हाम्रो संस्कृति, हाम्रो शक्ति</strong>
+      </p>
+      <p class="text-muted mb-4">
+        An AI-powered platform helping Nepali adolescents build lifelong healthy habits using <strong>local foods</strong>, <strong>cultural wisdom</strong>, and <strong>peer support</strong> — all within your budget.
+      </p>
+      {% if not user.is_authenticated %}
+        <div class="mt-3">
+          <a href="{% url 'register' %}" class="btn btn-success btn-lg px-4 me-2">Join Free</a>
+          <a href="{% url 'login' %}" class="btn btn-outline-success btn-lg px-4">Login</a>
+        </div>
+      {% else %}
+        <div class="mt-3">
+          <a href="#" class="btn btn-success btn-lg px-4">View My Meal Plan</a>
+        </div>
+      {% endif %}
+    </div>
+    <div class="col-lg-5 text-center">
+      <div class="bg-white p-4 rounded-4 shadow-sm" style="border: 2px solid #c8e6c9;">
+        <i class="bi bi-leaf text-success" style="font-size: 5rem; opacity: 0.85;"></i>
+        <div class="mt-3">
+          <p class="nepali-quote">"खाना हो दवाई, खाना हो प्रेम"</p>
+          <p class="english-translation">Food is medicine, food is love</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Core Features -->
+<div class="row g-4 mb-5">
+  <!-- Feature 1: Personalized Diet -->
+  <div class="col-md-4">
+    <div class="feature-card">
+      <div class="feature-icon">
+        <i class="bi bi-bowl-rice"></i>
+      </div>
+      <h5 class="fw-bold">Personalized Nepali Meal Plans</h5>
+      <p class="text-muted small">
+        Get daily recommendations using <strong>Dal-Bhat</strong>, <strong>Gundruk</strong>, <strong>Sel Roti</strong>, and seasonal local foods — tailored to your age, activity, and health goals.
+      </p>
+    </div>
+  </div>
+
+  <!-- Feature 2: Community -->
+  <div class="col-md-4">
+    <div class="feature-card">
+      <div class="feature-icon">
+        <i class="bi bi-people-fill"></i>
+      </div>
+      <h5 class="fw-bold">Youth Community Circle</h5>
+      <p class="text-muted small">
+        Share recipes, join challenges, and support peers across Nepal. Learn together, grow together.
+      </p>
+    </div>
+  </div>
+
+  <!-- Feature 3: Learning -->
+  <div class="col-md-4">
+    <div class="feature-card">
+      <div class="feature-icon">
+        <i class="bi bi-mortarboard"></i>
+      </div>
+      <h5 class="fw-bold">Simple Wellness Learning</h5>
+      <p class="text-muted small">
+        Bite-sized lessons on nutrition, mental health, and cooking — made for teens, in your language.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Mission Statement -->
+<div class="mission-highlight rounded-3">
+  <h5 class="text-success mb-2">Why We Exist</h5>
+  <p class="mb-0 text-muted">
+    Most diet apps push Western foods and ignore Nepali reality. Sochai Wellness believes every adolescent deserves guidance that honors their <strong>culture</strong>, fits their <strong>budget</strong>, and celebrates their <strong>local kitchen</strong>.
+  </p>
+</div>
+{% endblock %}

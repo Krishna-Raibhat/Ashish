@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Login — Sochai Wellness{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-center min-vh-100 bg-light">
+  <div class="card shadow-sm" style="width: 100%; max-width: 400px;">
+    <div class="card-header text-center bg-success text-white py-3">
+      <h5 class="mb-0">Login to Sochai Wellness</h5>
+    </div>
+    <div class="card-body p-4">
+      <form method="post">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label for="id_username" class="form-label">Username</label>
+          <input
+            type="text"
+            name="username"
+            class="form-control"
+            id="id_username"
+            placeholder="Enter your username"
+            required
+          >
+          {% if form.username.errors %}
+            <div class="text-danger small mt-1">{{ form.username.errors }}</div>
+          {% endif %}
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label for="id_password" class="form-label">Password</label>
+          <div class="input-group">
+            <input
+              type="password"
+              name="password"
+              class="form-control"
+              id="id_password"
+              placeholder="••••••••"
+              required
+            >
+            <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+          {% if form.password.errors %}
+            <div class="text-danger small mt-1">{{ form.password.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-success">Login</button>
+        </div>
+      </form>
+
+      <div class="text-center mt-3">
+        <small class="text-muted">
+          Don’t have an account? 
+          <a href="{% url 'register' %}" class="text-success text-decoration-none">Register here</a>
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Password Toggle JS -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const input = document.getElementById('id_password');
+  const button = document.getElementById('togglePassword');
+  button.addEventListener('click', function () {
+    if (input.type === 'password') {
+      input.type = 'text';
+      button.innerHTML = '<i class="bi bi-eye-slash"></i>';
+    } else {
+      input.type = 'password';
+      button.innerHTML = '<i class="bi bi-eye"></i>';
+    }
+  });
+});
+</script>
+{% endblock %}
