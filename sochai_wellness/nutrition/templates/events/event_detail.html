@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>{{ event.title }}</h2>
+    {% if event.image %}
+        <img src="{{ event.image.url }}" class="img-fluid mb-3" style="max-height: 300px; object-fit: cover;">
+    {% endif %}
+    <p>{{ event.description }}</p>
+    <p><strong>Venue:</strong> {{ event.venue }}</p>
+    <p><strong>Time:</strong> {{ event.event_time|date:"M d, Y H:i" }}</p>
+    <p><strong>Registration Link:</strong> <a href="{{ event.registration_link }}" target="_blank">{{ event.registration_link }}</a></p>
+
+    {% if user.is_authenticated %}
+        {% if registered %}
+            <p class="text-success">You are already registered for this event.</p>
+        {% else %}
+            <form method="post" action="{% url 'register_event' event.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success">Register</button>
+            </form>
+        {% endif %}
+    {% else %}
+        <p>Please <a href="{% url 'login' %}">login</a> to register.</p>
+    {% endif %}
+</div>
+{% endblock %}

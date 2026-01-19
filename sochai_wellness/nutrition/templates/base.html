@@ -43,14 +43,24 @@
     <div class="navbar-nav nav-justified w-100">
       <a class="nav-link text-success fw-medium" href="{% url 'home' %}" style="opacity: 0.8;">Home</a>
       <a class="nav-link text-success fw-medium" href="{% url 'recommend_meals' %}" style="opacity: 0.8;">Recommendation</a>
-      <a class="nav-link text-success fw-medium" href="#" style="opacity: 0.8;">Calories</a>
       <a class="nav-link text-success fw-medium" href="{% url 'bmi_calculator' %}">Calculate My BMI</a>
-      <a class="nav-link text-success fw-medium" href="#" style="opacity: 0.8;">Meal Plan</a>
+      <a class="nav-link text-success fw-medium" href="{% url 'post_list' %}" style="opacity: 0.8;">Post</a>
+      <a class="nav-link text-success fw-medium" href="{% url 'event_list' %}" style="opacity: 0.8;">Events</a>
     </div>
   </div>
 </nav>
 {% endif %}
     <div class="container mt-4">
+       <!-- Django Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
         {% block content %}{% endblock %}
     </div>
 
